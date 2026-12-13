@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de privacidad de WearPlayer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --bg: #f2f4f3;
+    --surface: #ffffff;
+    --text: #1c2321;
+    --text-muted: #5b655f;
+    --accent: #0b7285;
+    --accent-soft: #e2f0ee;
+    --border: rgba(28, 35, 33, 0.12);
+    --serif: "Fraunces", Georgia, "Times New Roman", serif;
+    --sans: "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171a;
+      --surface: #1b1f22;
+      --text: #e9ece9;
+      --text-muted: #9aa39d;
+      --accent: #5fd3c4;
+      --accent-soft: rgba(95, 211, 196, 0.12);
+      --border: rgba(233, 236, 233, 0.14);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 56px 24px 80px;
+  }
+
+  header.doc-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent) 0%, #f2b872 100%);
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .mark::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 32% 30%, rgba(255,255,255,0.55), transparent 55%);
+  }
+  .brand-line {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .brand-name {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+  }
+  .brand-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(32px, 5vw, 44px);
+    font-weight: 600;
+    line-height: 1.12;
+    margin: 0 0 10px;
+    text-wrap: balance;
+  }
+  .effective {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin: 0 0 36px;
+    font-variant-numeric: tabular-nums;
+  }
+  .lede {
+    font-size: 17px;
+    color: var(--text-muted);
+    max-width: 62ch;
+    margin: 0 0 40px;
+  }
+
+  nav.toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 48px;
+  }
+  nav.toc h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--text-muted);
+    margin: 0 0 12px;
+    font-weight: 600;
+  }
+  nav.toc ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    columns: 2;
+    column-gap: 24px;
+  }
+  nav.toc li { break-inside: avoid; margin-bottom: 8px; }
+  nav.toc a { text-decoration: none; font-size: 14.5px; color: var(--text); }
+  nav.toc a:hover { color: var(--accent); }
+  nav.toc a span { color: var(--text-muted); font-variant-numeric: tabular-nums; margin-right: 8px; }
+
+  section.policy-section {
+    padding: 32px 0;
+    border-top: 1px solid var(--border);
+    scroll-margin-top: 24px;
+  }
+  section.policy-section:first-of-type { border-top: none; padding-top: 0; }
+
+  h2 {
+    font-family: var(--serif);
+    font-size: 23px;
+    font-weight: 600;
+    margin: 0 0 14px;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    text-wrap: balance;
+  }
+  h2 .num {
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  h3 {
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 600;
+    margin: 22px 0 8px;
+  }
+  p { max-width: 68ch; margin: 0 0 14px; }
+  p.small-print { font-size: 13.5px; color: var(--text-muted); }
+  ul { margin: 0 0 14px; padding-left: 22px; max-width: 66ch; }
+  li { margin-bottom: 6px; }
+  strong { font-weight: 600; }
+
+  table.data-table {
+    width: 100%;
+    max-width: 640px;
+    border-collapse: collapse;
+    margin: 8px 0 20px;
+    font-size: 14.5px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  table.data-table th, table.data-table td {
+    text-align: left;
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table.data-table th {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    font-weight: 600;
+    background: var(--accent-soft);
+  }
+  table.data-table tr:last-child td { border-bottom: none; }
+
+  .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 18px; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid transparent;
+  }
+  .badge.neutral {
+    background: transparent;
+    border-color: var(--border);
+    color: var(--text-muted);
+  }
+
+  .contact-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 26px;
+    display: grid;
+    gap: 6px;
+    max-width: 480px;
+  }
+  .contact-card .role { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); font-weight: 600; }
+  .contact-card .value { font-size: 16px; font-family: var(--serif); }
+
+  footer.doc-foot {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media (max-width: 560px) {
+    nav.toc ol { columns: 1; }
+    .wrap { padding: 40px 18px 60px; }
+  }
+  table { width: 100%; table-layout: fixed; } th, td { overflow-wrap: anywhere; }
+  .apps { list-style: none; padding: 0; margin: 24px 0; display: grid; gap: 10px; max-width: none; }
+  .apps a { display: block; padding: 14px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); text-decoration: none; color: var(--text); font-weight: 600; }
+  .apps a:hover { border-color: var(--accent); }
+  .apps a span { display: block; font-weight: 400; color: var(--text-muted); font-size: .92rem; }
+  hr { border: 0; border-top: 1px solid var(--border); margin: 48px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="doc-head">
+    <div class="mark" aria-hidden="true"></div>
+    <div class="brand-line"><div class="brand-name">WearPlayer</div><div class="brand-sub">Tu tele, en el móvil y en el reloj</div></div>
+  </header>
+<h1>Política de privacidad de WearPlayer</h1>
+<p class="effective">Última actualización: 6 de diciembre de 2026 · <a href="#en">English below</a></p>
+<p>WearPlayer (com.raton029.wearplayer) es un reproductor de listas y emisiones para relojes Wear OS, con una aplicación complementaria para el móvil. La aplicación no incluye ningún contenido: solo reproduce las listas y direcciones que añade el propio usuario.</p>
+<p><strong>En resumen:</strong> no hace falta crear cuenta, no hay publicidad, no hay analítica ni seguimiento, y no recogemos ni compartimos datos personales.</p>
+<h2>1. Responsable</h2>
+<p>Desarrollador: raton029</p>
+<p>Contacto: <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#97;&#100;&#109;&#105;&#110;&#64;&#114;&#97;&#116;&#111;&#110;&#50;&#57;&#46;&#101;&#115;">&#97;&#100;&#109;&#105;&#110;&#64;&#114;&#97;&#116;&#111;&#110;&#50;&#57;&#46;&#101;&#115;</a></p>
+<h2>2. Datos que se quedan en tus dispositivos</h2>
+<p>Se guardan en el almacenamiento privado de la aplicación, en el reloj y en el móvil, y nunca se envían al desarrollador ni a terceros:</p>
+<ul>
+<li>Las direcciones de las listas que añades y las listas que importas desde un archivo y, si añades una cuenta Xtream Codes, su servidor, usuario y contraseña. Esos datos de acceso solo se envían a ese servidor (y a tu reloj, si le mandas la lista), nunca al desarrollador.</li>
+<li>Tus favoritos (con el nombre, el enlace y el logo de cada canal), recientes y la posición de «seguir viendo».</li>
+<li>Una copia temporal de las listas y de la guía de programación (se renueva como máximo una vez al día).</li>
+<li>Los ajustes de la aplicación.</li>
+<li>Si activas el control parental: tu PIN, que se guarda solo en el móvil como una huella irreversible (nunca el número en sí), y las categorías que bloqueas. Las categorías de canales bloqueadas también se envían a tu reloj para ocultarlas allí.</li>
+<li>Los vídeos y audios que añades en «Archivos» (en el móvil): la aplicación no los copia; solo guarda el permiso para abrirlos, el nombre que les pones, sus carpetas y por dónde te quedaste. Los que envías al reloj se guardan en el reloj.</li>
+</ul>
+<p>Todo se borra al desinstalar la aplicación o al borrar sus datos (tus vídeos y audios originales del móvil no se tocan). Si tienes activada la copia de seguridad de Android, estos datos pueden incluirse en la copia cifrada de tu cuenta de Google para restaurarlos en un móvil nuevo; el desarrollador no tiene acceso a ella.</p>
+<h2>3. Conexión con el reloj y la tele</h2>
+<p>Cuando envías una lista al reloj, usas «Ver en el reloj» o sincronizas tus favoritos, esos datos viajan directamente entre tu móvil y tu reloj por la conexión de Wear OS (servicios de Google Play). Solo se envían a tus propios dispositivos vinculados, nunca al desarrollador. Lo mismo pasa con los vídeos y audios que mandas con «Enviar al reloj»: si eliges una calidad menor, el móvil los convierte en el propio teléfono, y el reloj guarda la copia y una miniatura. No pasan por ningún servidor.</p>
+<p>Si usas «Enviar a la tele», la dirección del canal, su nombre y su logo se envían a tu Chromecast o tele con Google TV por tu red Wi-Fi mediante Google Cast (servicios de Google Play). La tele descarga el canal directamente desde su servidor. Antes de enviarlo, el móvil comprueba esas mismas direcciones para elegir una que funcione en la tele.</p>
+<h2>4. Conexiones a internet</h2>
+<p>La aplicación solo se conecta a:</p>
+<ul>
+<li>Las direcciones de listas y emisiones que tú añades, y los servidores de las cuentas Xtream Codes que añades (para consultar el estado de la cuenta, sus canales y su guía).</li>
+<li>Las direcciones de guía (EPG) y logotipos que indiquen esas listas.</li>
+</ul>
+<p>Esos servidores pertenecen a terceros elegidos por ti y pueden ver datos técnicos de la conexión (como tu dirección IP), igual que cualquier página web. El desarrollador no controla esos servidores ni recibe esa información.</p>
+<h2>5. Permisos y acceso</h2>
+<ul>
+<li>Internet y estado de la red: para descargar las listas, reproducir las emisiones y elegir entre Wi-Fi y la conexión del teléfono.</li>
+<li>Archivos: la aplicación del móvil solo lee los archivos que tú eliges o abres con ella: listas, vídeos y audios (por ejemplo, desde el gestor de archivos, la galería o WhatsApp). No accede a ningún otro archivo, y solo borra uno del móvil si tú lo pides y lo confirmas.</li>
+<li>Portapapeles: la aplicación del móvil solo comprueba si hay un enlace copiado para ofrecerte pegarlo, y solo lo lee cuando tocas «Pegar».</li>
+</ul>
+<p>La aplicación no accede a tu ubicación, contactos, micrófono ni cámara.</p>
+<h2>6. Menores</h2>
+<p>La aplicación no está dirigida a menores de 13 años y no recoge datos de nadie.</p>
+<h2>7. Cambios</h2>
+<p>Si esta política cambia, se actualizará en esta misma página con la nueva fecha.</p>
+<hr id="en">
+
+<h1>WearPlayer Privacy Policy</h1>
+<p class="effective">Last updated: December 6, 2026</p>
+<p>WearPlayer (com.raton029.wearplayer) is a playlist and stream player for Wear OS watches, with a companion phone app. The app includes no content: it only plays the playlists and addresses the user adds.</p>
+<p><strong>In short:</strong> no account, no ads, no analytics or tracking, and no personal data is collected or shared.</p>
+<h2>1. Controller</h2>
+<p>Developer: raton029</p>
+<p>Contact: <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#97;&#100;&#109;&#105;&#110;&#64;&#114;&#97;&#116;&#111;&#110;&#50;&#57;&#46;&#101;&#115;">&#97;&#100;&#109;&#105;&#110;&#64;&#114;&#97;&#116;&#111;&#110;&#50;&#57;&#46;&#101;&#115;</a></p>
+<h2>2. Data that stays on your devices</h2>
+<p>Stored in the app's private storage, on your watch and your phone, and never sent to the developer or third parties:</p>
+<ul>
+<li>The playlist addresses you add and the playlists you import from a file and, if you add an Xtream Codes account, its server, username and password. Those sign-in details are only sent to that server (and to your watch, if you send it the playlist), never to the developer.</li>
+<li>Your favorites (with each channel's name, link and logo), recents and "continue watching" position.</li>
+<li>A temporary copy of playlists and the program guide (refreshed at most once a day).</li>
+<li>App settings.</li>
+<li>If you turn on parental controls: your PIN, stored only on the phone as a one-way hash (never the number itself), and the categories you block. Blocked channel categories are also sent to your watch so they are hidden there.</li>
+<li>The videos and audio you add in "Files" (on the phone): the app does not copy them; it only keeps permission to open them, the names you give them, their folders and where you left off. The ones you send to your watch are stored on the watch.</li>
+</ul>
+<p>Everything is deleted when you uninstall the app or clear its data (your original videos and audio on the phone are not touched). If Android backup is turned on, this data may be included in the encrypted backup of your Google account so it can be restored on a new phone; the developer has no access to it.</p>
+<h2>3. Connection with your watch and TV</h2>
+<p>When you send a playlist to your watch, use "Watch on your watch" or sync your favorites, that data travels directly between your phone and your watch over the Wear OS connection (Google Play services). It is only sent to your own paired devices, never to the developer. The same applies to the videos and audio you send with "Send to watch": if you pick a lower quality, the phone converts them on the phone itself, and the watch stores the copy and a thumbnail. They never go through any server.</p>
+<p>If you use "Cast to TV", the channel's address, name and logo are sent to your Chromecast or Google TV over your Wi-Fi network through Google Cast (Google Play services). The TV then downloads the channel directly from its server. Before casting, the phone checks those same addresses to pick one that works on the TV.</p>
+<h2>4. Internet connections</h2>
+<p>The app only connects to:</p>
+<ul>
+<li>The playlist and stream addresses you add, and the servers of the Xtream Codes accounts you add (to check the account status, its channels and its guide).</li>
+<li>The guide (EPG) and logo addresses those playlists specify.</li>
+</ul>
+<p>Those servers belong to third parties chosen by you and may see technical connection data (such as your IP address), like any website. The developer does not control those servers or receive that information.</p>
+<h2>5. Permissions and access</h2>
+<ul>
+<li>Internet and network state: to download playlists, play streams, and choose between Wi-Fi and the phone's connection.</li>
+<li>Files: the phone app only reads the files you choose or open with it: playlists, videos and audio (for example, from your file manager, gallery or WhatsApp). It does not access any other files, and it only deletes one from your phone if you ask and confirm.</li>
+<li>Clipboard: the phone app only checks whether a link has been copied to offer pasting it, and only reads it when you tap "Paste".</li>
+</ul>
+<p>The app does not access your location, contacts, microphone or camera.</p>
+<h2>6. Children</h2>
+<p>The app is not directed at children under 13 and collects no data from anyone.</p>
+<h2>7. Changes</h2>
+<p>If this policy changes, it will be updated on this page with the new date.</p>
+  <footer class="doc-foot"><span>© 2020–2026 Raton29</span><a href="../">Todas las políticas</a></footer>
+</div>
+</body>
+</html>

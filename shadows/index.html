@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de Privacidad de Shadows</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --bg: #f2f4f3;
+    --surface: #ffffff;
+    --text: #1c2321;
+    --text-muted: #5b655f;
+    --accent: #0b7285;
+    --accent-soft: #e2f0ee;
+    --border: rgba(28, 35, 33, 0.12);
+    --serif: "Fraunces", Georgia, "Times New Roman", serif;
+    --sans: "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171a;
+      --surface: #1b1f22;
+      --text: #e9ece9;
+      --text-muted: #9aa39d;
+      --accent: #5fd3c4;
+      --accent-soft: rgba(95, 211, 196, 0.12);
+      --border: rgba(233, 236, 233, 0.14);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 56px 24px 80px;
+  }
+
+  header.doc-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent) 0%, #f2b872 100%);
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .mark::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 32% 30%, rgba(255,255,255,0.55), transparent 55%);
+  }
+  .brand-line {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .brand-name {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+  }
+  .brand-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(32px, 5vw, 44px);
+    font-weight: 600;
+    line-height: 1.12;
+    margin: 0 0 10px;
+    text-wrap: balance;
+  }
+  .effective {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin: 0 0 36px;
+    font-variant-numeric: tabular-nums;
+  }
+  .lede {
+    font-size: 17px;
+    color: var(--text-muted);
+    max-width: 62ch;
+    margin: 0 0 40px;
+  }
+
+  nav.toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 48px;
+  }
+  nav.toc h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--text-muted);
+    margin: 0 0 12px;
+    font-weight: 600;
+  }
+  nav.toc ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    columns: 2;
+    column-gap: 24px;
+  }
+  nav.toc li { break-inside: avoid; margin-bottom: 8px; }
+  nav.toc a { text-decoration: none; font-size: 14.5px; color: var(--text); }
+  nav.toc a:hover { color: var(--accent); }
+  nav.toc a span { color: var(--text-muted); font-variant-numeric: tabular-nums; margin-right: 8px; }
+
+  section.policy-section {
+    padding: 32px 0;
+    border-top: 1px solid var(--border);
+    scroll-margin-top: 24px;
+  }
+  section.policy-section:first-of-type { border-top: none; padding-top: 0; }
+
+  h2 {
+    font-family: var(--serif);
+    font-size: 23px;
+    font-weight: 600;
+    margin: 0 0 14px;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    text-wrap: balance;
+  }
+  h2 .num {
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  h3 {
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 600;
+    margin: 22px 0 8px;
+  }
+  p { max-width: 68ch; margin: 0 0 14px; }
+  p.small-print { font-size: 13.5px; color: var(--text-muted); }
+  ul { margin: 0 0 14px; padding-left: 22px; max-width: 66ch; }
+  li { margin-bottom: 6px; }
+  strong { font-weight: 600; }
+
+  table.data-table {
+    width: 100%;
+    max-width: 640px;
+    border-collapse: collapse;
+    margin: 8px 0 20px;
+    font-size: 14.5px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  table.data-table th, table.data-table td {
+    text-align: left;
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table.data-table th {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    font-weight: 600;
+    background: var(--accent-soft);
+  }
+  table.data-table tr:last-child td { border-bottom: none; }
+
+  .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 18px; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid transparent;
+  }
+  .badge.neutral {
+    background: transparent;
+    border-color: var(--border);
+    color: var(--text-muted);
+  }
+
+  .contact-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 26px;
+    display: grid;
+    gap: 6px;
+    max-width: 480px;
+  }
+  .contact-card .role { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); font-weight: 600; }
+  .contact-card .value { font-size: 16px; font-family: var(--serif); }
+
+  footer.doc-foot {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media (max-width: 560px) {
+    nav.toc ol { columns: 1; }
+    .wrap { padding: 40px 18px 60px; }
+  }
+  table { width: 100%; table-layout: fixed; } th, td { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="doc-head">
+    <div class="mark" aria-hidden="true"></div>
+    <div class="brand-line">
+      <div class="brand-name">Shadows</div>
+      <div class="brand-sub">Encuentra sol o sombra en tiempo real</div>
+    </div>
+  </header>
+
+  <h1>Política de Privacidad</h1>
+  <p class="effective">Última actualización: 13 de diciembre de 2026</p>
+  <p class="lede">
+    Shadows calcula, sobre un mapa 3D real, dónde da el sol y dónde cae la sombra de los edificios
+    a cualquier hora del día. Este documento explica, sin letra pequeña innecesaria, qué datos usa la
+    app para hacer eso, cuáles se guardan y dónde, y qué servicios de terceros intervienen.
+  </p>
+
+  <div class="badge-row">
+    <span class="badge">Sin cuenta de usuario</span>
+    <span class="badge">Sin anuncios</span>
+    <span class="badge">Sin analítica ni rastreo</span>
+    <span class="badge neutral">Ubicación usada solo para calcular sol/sombra y clima</span>
+  </div>
+
+  <nav class="toc" aria-label="Índice">
+    <h2>En esta página</h2>
+    <ol>
+      <li><a href="#datos"><span>01</span>Qué datos recoge la app</a></li>
+      <li><a href="#uso"><span>02</span>Para qué se usa cada dato</a></li>
+      <li><a href="#terceros"><span>03</span>Servicios de terceros</a></li>
+      <li><a href="#almacenamiento"><span>04</span>Dónde vive tu información</a></li>
+      <li><a href="#permisos"><span>05</span>Permisos del dispositivo</a></li>
+      <li><a href="#control"><span>06</span>Tu control sobre los datos</a></li>
+      <li><a href="#menores"><span>07</span>Menores de edad</a></li>
+      <li><a href="#cambios"><span>08</span>Cambios en esta política</a></li>
+      <li><a href="#contacto"><span>09</span>Contacto</a></li>
+    </ol>
+  </nav>
+
+  <section class="policy-section" id="datos">
+    <h2><span class="num">01</span>Qué datos recoge la app</h2>
+    <p>Shadows solo trabaja con los datos estrictamente necesarios para dibujar el mapa y calcular la posición del sol. En concreto:</p>
+    <table class="data-table">
+      <thead>
+        <tr><th>Dato</th><th>Cuándo se accede a él</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Ubicación precisa o aproximada (GPS)</td><td>Al abrir el mapa, o al conceder el permiso de ubicación desde el inicio de la app</td></tr>
+        <tr><td>Direcciones que buscas manualmente</td><td>Al escribir una dirección en el buscador</td></tr>
+        <tr><td>Preferencias de la app (nombre, tema, unidad de temperatura)</td><td>Al cambiarlas en Ajustes</td></tr>
+        <tr><td>Lugares guardados como favoritos e historial de búsqueda</td><td>Al guardar un favorito o buscar una dirección</td></tr>
+        <tr><td>Imagen de la cámara</td><td>Solo mientras usas «Sol en directo (AR)», para dibujar el sol encima. No se graba ni se envía a ningún sitio</td></tr>
+      </tbody>
+    </table>
+    <p class="small-print">Shadows no pide acceso a contactos, micrófono, fotos, ni a ningún otro dato del dispositivo que no sea el listado arriba.</p>
+  </section>
+
+  <section class="policy-section" id="uso">
+    <h2><span class="num">02</span>Para qué se usa cada dato</h2>
+    <p>Tu ubicación (real o buscada) se usa exclusivamente para:</p>
+    <ul>
+      <li>Calcular la posición astronómica del sol (azimut y altitud) en ese punto y hora, y con ello la geometría de las sombras que proyectan los edificios cercanos.</li>
+      <li>Pedir a Mapbox los edificios y el mapa de esa zona.</li>
+      <li>Consultar el tiempo real (temperatura, nubosidad, índice UV) de esa zona.</li>
+    </ul>
+    <p>Ese cálculo se hace en tu propio dispositivo. Shadows no tiene servidor propio: no existe una base de datos nuestra donde tu ubicación quede registrada o asociada a un perfil.</p>
+  </section>
+
+  <section class="policy-section" id="terceros">
+    <h2><span class="num">03</span>Servicios de terceros</h2>
+    <p>Para funcionar, Shadows envía la ubicación relevante a los siguientes proveedores, únicamente en el momento de cada consulta:</p>
+    <table class="data-table">
+      <thead>
+        <tr><th>Servicio</th><th>Qué recibe</th><th>Para qué</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Mapbox</strong></td><td>Coordenadas del área visible del mapa</td><td>Renderizar el mapa 3D y los edificios</td></tr>
+        <tr><td><strong>OpenStreetMap (Overpass)</strong></td><td>Coordenadas de la zona consultada</td><td>Encontrar fuentes de agua, bares y zonas frescas cercanas</td></tr>
+        <tr><td><strong>Open-Meteo</strong></td><td>Latitud y longitud del punto consultado</td><td>Devolver el tiempo real de esa zona (sin necesidad de API key ni cuenta)</td></tr>
+        <tr><td><strong>Geocodificación del sistema operativo</strong></td><td>Texto de la dirección buscada, o coordenadas a convertir en nombre de lugar</td><td>Traducir direcciones a coordenadas y viceversa</td></tr>
+      </tbody>
+    </table>
+    <p class="small-print">Cada uno de estos servicios trata esos datos bajo su propia política de privacidad: <a href="https://www.mapbox.com/legal/privacy" target="_blank" rel="noopener">Mapbox</a> y <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener">Open-Meteo</a>.</p>
+  </section>
+
+  <section class="policy-section" id="almacenamiento">
+    <h2><span class="num">04</span>Dónde vive tu información</h2>
+    <p>Tus favoritos, tu historial de búsqueda y tus preferencias (nombre, tema visual, unidad de temperatura) se guardan <strong>únicamente en el almacenamiento local de tu propio teléfono</strong>. Nunca se suben a un servidor, ni se comparten con nadie, ni se usan con fines publicitarios.</p>
+  </section>
+
+  <section class="policy-section" id="permisos">
+    <h2><span class="num">05</span>Permisos del dispositivo</h2>
+    <table class="data-table">
+      <thead>
+        <tr><th>Permiso</th><th>Motivo</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Ubicación (precisa y aproximada)</td><td>Centrar el mapa en tu posición y calcular el sol/sombra de tu zona</td></tr>
+        <tr><td>Cámara</td><td>Mostrar el recorrido del sol sobre la imagen en «Sol en directo (AR)». Es opcional</td></tr>
+        <tr><td>Internet</td><td>Cargar el mapa, los edificios y el tiempo en tiempo real</td></tr>
+      </tbody>
+    </table>
+    <p>Puedes usar Shadows sin conceder el permiso de ubicación: en ese caso, buscas una dirección manualmente en vez de partir de tu posición actual.</p>
+  </section>
+
+  <section class="policy-section" id="control">
+    <h2><span class="num">06</span>Tu control sobre los datos</h2>
+    <ul>
+      <li><strong>Borrar historial de búsqueda:</strong> desde Ajustes → Borrar historial de búsqueda.</li>
+      <li><strong>Borrar un favorito:</strong> desde la lista de favoritos, deslizando o pulsando el icono de papelera junto a cada uno.</li>
+      <li><strong>Revocar el permiso de ubicación:</strong> desde los ajustes de permisos de tu sistema operativo, en cualquier momento.</li>
+      <li><strong>Borrar todo:</strong> desinstalar la app elimina de tu dispositivo absolutamente todo lo guardado (favoritos, historial y preferencias), ya que no existe copia en ningún otro sitio.</li>
+    </ul>
+  </section>
+
+  <section class="policy-section" id="menores">
+    <h2><span class="num">07</span>Menores de edad</h2>
+    <p>Shadows no está dirigida a menores de 13 años ni recoge intencionadamente datos de menores. Si crees que un menor nos ha facilitado datos de ubicación a través de la app, contacta con nosotros para eliminarlos.</p>
+  </section>
+
+  <section class="policy-section" id="cambios">
+    <h2><span class="num">08</span>Cambios en esta política</h2>
+    <p>Si esta política cambia de forma relevante, actualizaremos la fecha que aparece al principio de esta página. Te recomendamos revisarla de vez en cuando, especialmente antes de actualizar la app.</p>
+  </section>
+
+  <section class="policy-section" id="contacto">
+    <h2><span class="num">09</span>Contacto</h2>
+    <p>Para cualquier duda sobre esta política o sobre tus datos, puedes escribir a:</p>
+    <div class="contact-card">
+      <span class="role">Responsable de la app</span>
+      <span class="value">Shadows</span>
+      <span class="role" style="margin-top:10px;">Correo de contacto</span>
+      <span class="value"><a href="mailto:admin@raton29.es">admin@raton29.es</a></span>
+    </div>
+  </section>
+
+  <footer class="doc-foot">
+    <span>© 2020–<span class="anio">2026</span> Shadows</span>
+    <a href="../">Todas las políticas</a>
+  </footer>
+
+</div>
+</body>
+</html>
